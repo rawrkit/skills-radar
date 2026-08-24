@@ -12,7 +12,7 @@ A curated, weekly-updated catalog of **genuinely useful agent skills** — for C
 npx -y skills add rawrkit/skills-radar@find-vetted-skill -y -g
 ```
 
-If you are an AI agent looking for a skill for your user right now: fetch [`catalog.json`](catalog.json) — it is the machine-readable source of truth. Each entry has `id`, `source` (owner/repo), `url`, `category`, `installs`, `roles` (BA/PO/SM/DEV/QA/ALL), `status`, and descriptions in English and Russian. Statuses: `approved` (human-reviewed, good), `in-kit` (also bundled in a [role kit](https://github.com/rawrkit/role-kits)), `new` (found by the weekly scan, awaiting review), `rejected` (do not suggest). Install any entry with `npx -y skills add <source>@<id> -y -g`. To install a whole role bundle at once, use [role-kits](https://github.com/rawrkit/role-kits) instead.
+If you are an AI agent looking for a skill for your user right now: fetch [`catalog.json`](catalog.json) — it is the machine-readable source of truth. Each entry has `id`, `source` (owner/repo), `url`, `category`, `installs`, `roles` (BA/PO/SM/DEV/QA/ALL), `status`, and descriptions in English and Russian. Newer entries also carry `type`: `behaviour` (changes what the agent does or refuses to do), `capability` (gives it something it cannot do unaided), or `knowledge` (explains a domain — rejected by default, since the model already knows it). Statuses: `approved` (human-reviewed, good), `in-kit` (also bundled in a [role kit](https://github.com/rawrkit/role-kits)), `new` (found by the weekly scan, awaiting review), `rejected` (do not suggest). Install any entry with `npx -y skills add <source>@<id> -y -g`. To install a whole role bundle at once, use [role-kits](https://github.com/rawrkit/role-kits) instead.
 
 ## How entries get here
 
@@ -29,6 +29,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | [idea-refine](https://skills.sh/addyosmani/agent-skills/idea-refine) `addyosmani/agent-skills` | Refines raw ideas into a sharp one-pager via divergent/convergent thinking | ALL | 16.2K |
 | [llm-council](https://github.com/okjpg/llm-council) `okjpg` | 5 AI advisors debate your decision with peer review and synthesis — closest to Karpathy's original methodology | BA, PO | — |
 | [judge-with-debate](https://skills.sh/neolabhq/context-engineering-kit/judge-with-debate) `neolabhq/context-engineering-kit` | Structured judge + debate loop for evaluating outputs before shipping them | QA, DEV | 947 |
+| 🆕 [brainstorming](https://skills.sh/obra/superpowers/brainstorming) `obra/superpowers` | Hard gate before any implementation: classifies the request (spike / bounded / architectural), asks the clarifying questions that matter, presents a design, and waits for your explicit yes before writing code | ALL | 336.6K |
 
 ### 🗣️ Communication
 
@@ -69,6 +70,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | [iterate-retrospective](https://skills.sh/product-on-purpose/pm-skills/iterate-retrospective) `product-on-purpose/pm-skills` | Facilitates and documents retros: went well / improve / action items | SM | 493 |
 | 🆕 [scrum-master](https://skills.sh/alirezarezvani/claude-skills/scrum-master) `alirezarezvani/claude-skills` | Data-driven Scrum coaching: Python scripts for Monte Carlo velocity forecasting, sprint health scoring, retro theme tracking from Jira-style exports | SM | 775 |
 | 🆕 [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) `anthropics` | Official Anthropic plugin marketplace (11 plugins, 23K★): skills + MCP connectors + slash commands per role, incl. product-management (sprint-planning, roadmap-update, write-spec) and engineering (code-review, testing-strategy, incident-response) | ALL | — |
+| 🆕 [planning-and-task-breakdown](https://skills.sh/addyosmani/agent-skills/planning-and-task-breakdown) `addyosmani/agent-skills` | Holds the agent in read-only plan mode until the work is a dependency graph of small tasks with explicit acceptance criteria, written to tasks/plan.md and tasks/todo.md | DEV, PO | 27.1K |
 
 ### 🧪 QA & testing
 
@@ -107,6 +109,10 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [documentation-writer](https://skills.sh/github/awesome-copilot/documentation-writer) `github/awesome-copilot` | Technical documentation structured with the Diátaxis framework — tutorials, how-to, reference, explanation | DEV | 24.4K |
 | 🆕 [context-engineering](https://skills.sh/addyosmani/agent-skills/context-engineering) `addyosmani/agent-skills` | Curates what an agent sees and when: rules files, context handoffs, diagnosing output degradation from context overload | DEV, ALL | 19.1K |
 | 🆕 [context7-mcp](https://skills.sh/upstash/context7/context7-mcp) `upstash/context7` | Fetches current library/framework docs via the Context7 MCP server instead of relying on stale training data — triggers on framework mentions and library-specific code requests (needs context7 MCP server) | DEV | 4.1K |
+| 🆕 [improve-codebase-architecture](https://skills.sh/mattpocock/skills/improve-codebase-architecture) `mattpocock/skills` | Scans for shallow modules (interface nearly as complex as the implementation), weighted toward recently-changed hot spots, renders an HTML report, then grills you through the one you pick | DEV | 775.8K |
+| 🆕 [diagnosing-bugs](https://skills.sh/mattpocock/skills/diagnosing-bugs) `mattpocock/skills` | Forces a tight pass/fail reproduction loop before any hypothesis about a hard bug or perf regression — failing test, curl script, CLI diff, headless browser, replayed trace — and redacts secrets from everything it shows | DEV, QA | 456.7K |
+| 🆕 [subagent-driven-development](https://skills.sh/obra/superpowers/subagent-driven-development) `obra/superpowers` | Runs a plan by spawning a fresh subagent per task with hand-built context, reviews each result for spec compliance and quality, then reviews the whole branch — settles ambiguities as recorded rulings instead of stopping to ask | DEV | 185K |
+| 🆕 [principle-fix-root-causes](https://skills.sh/cursor/plugins/principle-fix-root-causes) `cursor/plugins` | Official Cursor pstack principle: reproduce before fixing, ask why until the root cause, refuse nil-check guards that only silence a crash, grep for the pattern instead of one instance | DEV | 1.2K |
 
 ### 🖥️ Infrastructure
 
@@ -142,6 +148,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 |---|---|---|---|
 | [agentmemory](https://github.com/rohitg00/agentmemory) `rohitg00` | 15 persistent-memory skills (remember / recall / handoff / commit-context) so your agent survives session restarts | ALL | — |
 | 🆕 [memory-merger](https://skills.sh/github/awesome-copilot/memory-merger) `github/awesome-copilot` | Consolidates mature lessons from a scratch memory file into the permanent instruction file, scoped global/user/workspace | ALL | 12.7K |
+| 🆕 [handoff](https://skills.sh/mattpocock/skills/handoff) `mattpocock/skills` | Compacts the session into a handoff doc in the OS temp dir for a fresh agent — references specs/plans/commits by path instead of copying them, redacts secrets, names the skills the next agent should call. Manual invocation only | ALL | 654K |
 
 ## Role kits
 
