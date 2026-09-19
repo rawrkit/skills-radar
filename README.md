@@ -60,6 +60,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | [drawio-bpmn](https://skills.sh/sparklabx/drawio-ai-kit/drawio-bpmn) `sparklabx/drawio-ai-kit` | BPMN swimlane diagrams in draw.io with validation (needs drawio-ai CLI) | BA | 155 |
 | 🆕 [create-github-issues-for-unmet-specification-requirements](https://skills.sh/github/awesome-copilot/create-github-issues-for-unmet-specification-requirements) `github/awesome-copilot` | Reads a spec file, checks what's already implemented, files one GitHub Issue per unmet requirement — dedups against existing issues | BA, PO | 8.9K |
 | 🆕 [to-spec](https://skills.sh/mattpocock/skills/to-spec) `mattpocock/skills` | Turns the current conversation into a spec without interviewing you: problem statement, solution, a long numbered list of user stories, and the test seams — then publishes it to the issue tracker with a ready-for-agent label. Manual invocation only | PO, BA | 450.6K |
+| 🆕 [to-tickets](https://skills.sh/mattpocock/skills/to-tickets) `mattpocock/skills` | Breaks a plan, spec or the current conversation into tracer-bullet tickets: each a thin vertical slice through every layer, sized for one fresh context window, with explicit blocking edges to other tickets. Treats wide mechanical refactors separately as expand-contract batches. Publishes to the configured tracker. Manual invocation only | PO, BA, DEV | 519.9K |
 
 ### 📊 Product & planning
 
@@ -73,6 +74,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) `anthropics` | Official Anthropic plugin marketplace (11 plugins, 23K★): skills + MCP connectors + slash commands per role, incl. product-management (sprint-planning, roadmap-update, write-spec) and engineering (code-review, testing-strategy, incident-response) | ALL | — |
 | 🆕 [planning-and-task-breakdown](https://skills.sh/addyosmani/agent-skills/planning-and-task-breakdown) `addyosmani/agent-skills` | Holds the agent in read-only plan mode until the work is a dependency graph of small tasks with explicit acceptance criteria, written to tasks/plan.md and tasks/todo.md | DEV, PO | 27.1K |
 | 🆕 [wayfinder](https://skills.sh/mattpocock/skills/wayfinder) `mattpocock/skills` | Plans work too big for one session as a shared map of decision tickets on the issue tracker (a wayfinder:map issue with child tickets), resolving one decision at a time until the route is clear — planning by default, not building. Needs an issue tracker configured | PO, SM, DEV | 460.6K |
+| 🆕 [triage](https://skills.sh/mattpocock/skills/triage) `mattpocock/skills` | Moves issues and external PRs through a fixed state machine (needs-triage / needs-info / ready-for-agent / ready-for-human / wontfix, plus bug or enhancement), verifies and grills the reporter when needed, writes durable agent briefs, keeps an .out-of-scope knowledge base, and stamps every comment as AI-generated. Manual invocation only | PO, SM, DEV | 810.0K |
 
 ### 🧪 QA & testing
 
@@ -82,6 +84,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | [accessibility-test-plan](https://skills.sh/owl-listener/designer-skills/accessibility-test-plan) `owl-listener/designer-skills` | Accessibility test plan for UI features | QA | 989 |
 | 🆕 [webapp-testing](https://skills.sh/anthropics/skills/webapp-testing) `anthropics/skills` | Official Anthropic skill: Playwright-driven testing of local web apps — screenshots, DOM inspection, browser console logs | QA, DEV | 129.2K |
 | 🆕 [browser-testing-with-devtools](https://skills.sh/addyosmani/agent-skills/browser-testing-with-devtools) `addyosmani/agent-skills` | Chrome DevTools MCP bridge: inspect the DOM, read console errors, analyze network requests, profile Core Web Vitals, verify a fix live instead of guessing (needs chrome-devtools MCP server) | QA, DEV | 20.2K |
+| 🆕 [agent-browser](https://skills.sh/vercel-labs/agent-browser/agent-browser) `vercel-labs/agent-browser` | Browser automation CLI for agents: Chrome via CDP with accessibility-tree snapshots and compact element refs — navigate, fill forms, click, screenshot, extract data, exploratory QA, plus Electron apps. The installed SKILL.md is only a stub that tells the agent to load the version-matched workflow from the CLI itself. Needs npm i -g agent-browser | QA, DEV | 887.5K |
 
 ### 📣 Marketing & growth
 
@@ -123,6 +126,8 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [domain-modeling](https://skills.sh/mattpocock/skills/domain-modeling) `mattpocock/skills` | Makes the agent actively work the domain model while designing: challenge each term, invent edge-case scenarios, and write the glossary (CONTEXT.md) and decision records the moment a term or choice crystallises — files created lazily | DEV, BA | 577.8K |
 | 🆕 [implement](https://skills.sh/mattpocock/skills/implement) `mattpocock/skills` | Runs implementation of a spec or tickets as a fixed loop: TDD at pre-agreed seams, typecheck and single test files as it goes, full suite once at the end, then a code-review pass, then a commit to the current branch. Manual invocation only | DEV | 503.9K |
 | 🆕 [research](https://skills.sh/mattpocock/skills/research) `mattpocock/skills` | Spins up a background agent to investigate a question against primary sources only — official docs, source code, specs, first-party APIs — follows every claim back to the source that owns it, and writes the findings to one cited Markdown file in the repo | DEV, ALL | 453.6K |
+| 🆕 [resolving-merge-conflicts](https://skills.sh/mattpocock/skills/resolving-merge-conflicts) `mattpocock/skills` | Five-step procedure for an in-progress merge or rebase: read history and commit messages to find each change's original intent, resolve every hunk preserving both intents (never inventing behaviour, never --abort), run the project's typecheck/tests/format, then finish the rebase | DEV | 508.4K |
+| 🆕 [git-guardrails-claude-code](https://skills.sh/mattpocock/skills/git-guardrails-claude-code) `mattpocock/skills` | Installs a Claude Code PreToolUse hook (project or global) that blocks dangerous git commands before they run — push incl. force, reset --hard, clean -f, branch -D, checkout ., restore . — and tells the agent it lacks authority for them. A real enforcement mechanism, not a prompt reminder | DEV | 375.4K |
 
 ### 🖥️ Infrastructure
 
@@ -141,6 +146,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | implementing-threat-modeling-with-mitre-attack `mukul975` | Threat modeling mapped to MITRE ATT&CK tactics and techniques | DEV | — |
 | implementing-secret-scanning-with-gitleaks `mukul975` | Catch leaked credentials in repos before attackers do | DEV | — |
 | auditing-mcp-servers-for-tool-poisoning `mukul975` | AI-era attack surface: audit MCP servers for tool poisoning | DEV | — |
+| 🆕 [security-review](https://skills.sh/getsentry/skills/security-review) `getsentry/skills` | Security code review that forbids pattern-matching: before flagging anything the agent must trace where input comes from and what validation or framework protection exists, then reports only HIGH-confidence exploitable findings, lists MEDIUM as needs-verification and drops LOW. Explicit do-not-flag list; OWASP-based reference files | DEV, QA | 16.3K |
 
 ### 📈 Data & hiring
 
