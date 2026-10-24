@@ -30,6 +30,8 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | [llm-council](https://github.com/okjpg/llm-council) `okjpg` | 5 AI advisors debate your decision with peer review and synthesis — closest to Karpathy's original methodology | BA, PO | — |
 | [judge-with-debate](https://skills.sh/neolabhq/context-engineering-kit/judge-with-debate) `neolabhq/context-engineering-kit` | Structured judge + debate loop for evaluating outputs before shipping them | QA, DEV | 947 |
 | 🆕 [brainstorming](https://skills.sh/obra/superpowers/brainstorming) `obra/superpowers` | Hard gate before any implementation: classifies the request (spike / bounded / architectural), asks the clarifying questions that matter, presents a design, and waits for your explicit yes before writing code | ALL | 336.6K |
+| 🆕 [cross-critique](https://skills.sh/warpdotdev/common-skills/cross-critique) `warpdotdev/common-skills` | Second round after a council: when subagent proposals diverge, each one goes to the other authors for structured pros/cons before synthesis. Skipped when they already agree or the answer is checkable. Pairs with council | ALL | 21.9K |
+| 🆕 [interview-me](https://skills.sh/addyosmani/agent-skills/interview-me) `addyosmani/agent-skills` | One question at a time with its best guess attached, until it can predict your answers on who / why / success / binding constraint — before any plan or code. Overlaps heavily with grill-me; aims at intent rather than stress-testing a plan | BA, PO, ALL | 56.0K |
 
 ### 🗣️ Communication
 
@@ -61,6 +63,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [create-github-issues-for-unmet-specification-requirements](https://skills.sh/github/awesome-copilot/create-github-issues-for-unmet-specification-requirements) `github/awesome-copilot` | Reads a spec file, checks what's already implemented, files one GitHub Issue per unmet requirement — dedups against existing issues | BA, PO | 8.9K |
 | 🆕 [to-spec](https://skills.sh/mattpocock/skills/to-spec) `mattpocock/skills` | Turns the current conversation into a spec without interviewing you: problem statement, solution, a long numbered list of user stories, and the test seams — then publishes it to the issue tracker with a ready-for-agent label. Manual invocation only | PO, BA | 450.6K |
 | 🆕 [to-tickets](https://skills.sh/mattpocock/skills/to-tickets) `mattpocock/skills` | Breaks a plan, spec or the current conversation into tracer-bullet tickets: each a thin vertical slice through every layer, sized for one fresh context window, with explicit blocking edges to other tickets. Treats wide mechanical refactors separately as expand-contract batches. Publishes to the configured tracker. Manual invocation only | PO, BA, DEV | 519.9K |
+| 🆕 [doc-coauthoring](https://skills.sh/anthropics/skills/doc-coauthoring) `anthropics/skills` | Official Anthropic workflow for specs, PRDs and decision docs: context gathering, section-by-section refinement, then a reader test — a fresh no-context Claude reads the draft to expose gaps before humans do | BA, PO, ALL | 93.9K |
 
 ### 📊 Product & planning
 
@@ -128,6 +131,8 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [research](https://skills.sh/mattpocock/skills/research) `mattpocock/skills` | Spins up a background agent to investigate a question against primary sources only — official docs, source code, specs, first-party APIs — follows every claim back to the source that owns it, and writes the findings to one cited Markdown file in the repo | DEV, ALL | 453.6K |
 | 🆕 [resolving-merge-conflicts](https://skills.sh/mattpocock/skills/resolving-merge-conflicts) `mattpocock/skills` | Five-step procedure for an in-progress merge or rebase: read history and commit messages to find each change's original intent, resolve every hunk preserving both intents (never inventing behaviour, never --abort), run the project's typecheck/tests/format, then finish the rebase | DEV | 508.4K |
 | 🆕 [git-guardrails-claude-code](https://skills.sh/mattpocock/skills/git-guardrails-claude-code) `mattpocock/skills` | Installs a Claude Code PreToolUse hook (project or global) that blocks dangerous git commands before they run — push incl. force, reset --hard, clean -f, branch -D, checkout ., restore . — and tells the agent it lacks authority for them. A real enforcement mechanism, not a prompt reminder | DEV | 375.4K |
+| 🆕 [source-driven-development](https://skills.sh/addyosmani/agent-skills/source-driven-development) `addyosmani/agent-skills` | Forbids framework-specific code from memory: pins exact versions from the dependency file, fetches the official docs for the pattern, implements what they say and cites them. Asks when the version is unclear | DEV | 57.1K |
+| 🆕 [executing-plans](https://skills.sh/obra/superpowers/executing-plans) `obra/superpowers` | Runs a written plan inline: TDD gate per task, a ledger that records every deviation as a ruling (what / why / cost if wrong), no check-ins between tasks, stops only for destructive, security or outward-facing steps; one fresh-context review at the end | DEV | 243.0K |
 
 ### 🖥️ Infrastructure
 
@@ -166,6 +171,7 @@ A weekly job scans [skills.sh](https://skills.sh), GitHub, and community lists f
 | 🆕 [memory-merger](https://skills.sh/github/awesome-copilot/memory-merger) `github/awesome-copilot` | Consolidates mature lessons from a scratch memory file into the permanent instruction file, scoped global/user/workspace | ALL | 12.7K |
 | 🆕 [handoff](https://skills.sh/mattpocock/skills/handoff) `mattpocock/skills` | Compacts the session into a handoff doc in the OS temp dir for a fresh agent — references specs/plans/commits by path instead of copying them, redacts secrets, names the skills the next agent should call. Manual invocation only | ALL | 654K |
 | 🆕 [what-context-needed](https://skills.sh/github/awesome-copilot/what-context-needed) `github/awesome-copilot` | Before answering, makes the agent list the exact files it needs (must-see vs helpful), what it already has from the conversation, and what it's still uncertain about — so you fill the gaps instead of getting a confident guess | DEV, ALL | 8.9K |
+| 🆕 [claude-md-improver](https://skills.sh/anthropics/claude-plugins-official/claude-md-improver) `anthropics/claude-plugins-official` | Official Anthropic plugin skill: finds every CLAUDE.md in a repo, scores each against a quality rubric, shows the report, and edits only after your approval | DEV, ALL | 12.6K |
 
 ## Role kits
 
